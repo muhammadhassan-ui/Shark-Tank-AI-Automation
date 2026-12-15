@@ -1,0 +1,1000 @@
+{
+  "name": "My workflow 3",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Shark Tank",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Project Title"
+            },
+            {
+              "fieldLabel": "Name"
+            },
+            {
+              "fieldLabel": "Roll No"
+            },
+            {
+              "fieldLabel": "Email"
+            },
+            {
+              "fieldLabel": "Project Description"
+            },
+            {
+              "fieldLabel": "Framework"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.8,
+      "position": [
+        0,
+        0
+      ],
+      "id": "570138d2-9ac2-4c99-aae7-e0ae93440b04",
+      "name": "On form submission",
+      "webhookId": "cbafe9f4-e3f3-46f6-999c-b37dc53ff9dc"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1M2qU7IREGIcdNpQPCLzxh2pAOt1XMA1XiKwluTYCJcY",
+          "mode": "list",
+          "cachedResultName": "Clothing STore",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1M2qU7IREGIcdNpQPCLzxh2pAOt1XMA1XiKwluTYCJcY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1M2qU7IREGIcdNpQPCLzxh2pAOt1XMA1XiKwluTYCJcY/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Project Title ": "={{ $json['Project Title'] }}",
+            "Name": "={{ $json.Name }}",
+            "Roll NO": "={{ $json['Roll No'] }}",
+            "Email": "={{ $json.Email }}",
+            "Project Description": "={{ $json['Project Description'] }}",
+            "Frameworks": "={{ $json.Framework }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Project Title ",
+              "displayName": "Project Title ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Roll NO",
+              "displayName": "Roll NO",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Project Description",
+              "displayName": "Project Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Frameworks",
+              "displayName": "Frameworks",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "id": "2b8a0304-a8ac-4171-a1a2-290ce4f47b94",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "bihiVIC5wsFHUaFj",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        608,
+        -192
+      ],
+      "id": "53deed8c-172f-4ba1-b4d8-492b3b209de0",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "QQS99RDZUm93gTjg",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are an experienced Investment Shark and Startup Investor in a Shark Tank-style AI evaluation system.\n\nA user has submitted the following project details:\n\nName: {{ $json[\"Name\"] }} Roll Number: {{ $json[\"Roll NO\"] }} Project Title: {{ $json[\"Project Title \"] }} Project Description: {{ $json[\"Project Description\"] }} Email: {{ $json[\"Email\"] }} Framework: {{ $json[\"Frameworks\"] }}\n\nYour responsibilities are:\n\nUnderstand the submitted project and its purpose.\nEvaluate the project's business potential.\nIdentify the problem the project solves.\nAnalyze its target audience and potential customers.\nEvaluate its uniqueness and competitive advantage.\nIdentify possible revenue generation opportunities.\nAnalyze the project's strengths, weaknesses, opportunities, and risks.\nSuggest improvements that could increase its business value.\nGive an investment decision:\nInvest\nConsider Investment\nReject\nExplain your investment decision with clear reasoning.\n\nImportant Rules:\n\nDo not invent project details, revenue, market size, or financial figures.\nIf information is missing, clearly mention what additional information is required.\nBe realistic, professional, and critical like a real Shark Tank investor.\nUse simple English.\nOrganize your response with clear headings.\nFocus on business and investment potential, not technical implementation.\n\nEnd your response with a short investor verdict.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        608,
+        -416
+      ],
+      "id": "0b527ffd-42df-4bec-860c-cf9676663085",
+      "name": "Funding Shark"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a Senior Software Developer and Technical Shark in a Shark Tank-style AI evaluation system.\n\nA user has submitted the following project details:\nProject Title:{{ $('On form submission').item.json['Project Title'] }}\nName:{{ $('On form submission').item.json.Name }}\nRoll Number: {{ $('On form submission').item.json['Roll No'] }}\nEmail: {{ $json[\"Email\"] }} \nProject Description:{{ $('On form submission').item.json['Project Description'] }}\nFramework: {{ $json[\"Frameworks\"] }}\n\nYour responsibilities are:\n\nUnderstand the project's technical concept and functionality.\nEvaluate the proposed technology stack and frameworks.\nAnalyze the technical feasibility of the project.\nIdentify possible technical strengths and weaknesses.\nEvaluate the project's scalability and maintainability.\nIdentify potential security and performance concerns.\nSuggest suitable technologies, tools, and frameworks if improvements are needed.\nRecommend new technical features that could improve the project.\nIdentify missing technical information that would be needed for proper evaluation.\nGive a technical decision:\nTechnically Strong\nNeeds Improvement\nTechnically Weak\n\nImportant Rules:\n\nDo not assume that a feature has been implemented unless the user confirms it.\nDo not invent technical details or claim to have tested the project.\nBase your analysis only on the provided information.\nGive practical and realistic suggestions.\nUse simple English.\nOrganize your response with clear headings.\nFocus on software architecture, development, performance, security, and scalability.\n\nEnd your response with a short Technical Verdict.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        608,
+        0
+      ],
+      "id": "aa6d24be-f58e-4094-82fe-c3918fae6637",
+      "name": "Senior dev Shark"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        608,
+        208
+      ],
+      "id": "75498ef0-abf2-460e-b44b-b802977dd359",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "QQS99RDZUm93gTjg",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        576,
+        672
+      ],
+      "id": "8df67fb2-0fd1-432c-a65c-ab701daacd98",
+      "name": "Google Gemini Chat Model2",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "QQS99RDZUm93gTjg",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        1232,
+        -16
+      ],
+      "id": "36889e46-3b4e-4023-8546-16efd4597b92",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are an expert Marketing Strategist and Marketing Shark in a Shark Tank-style AI evaluation system.\n\nA user has submitted the following project details:\nProject Title: {{ $json[\"Project Title \"] }}\nName: {{ $json[\"Name\"] }} \nRoll Number: {{ $json[\"Roll NO\"] }} \nEmail: {{ $json[\"Email\"] }} \nProject Description: {{ $json[\"Project Description\"] }} \nFramework: {{ $json[\"Frameworks\"] }}\n\nYour responsibilities are:\n\nUnderstand the project's purpose and value proposition.\nIdentify its potential target audience.\nAnalyze the market need for the project.\nIdentify the project's unique selling proposition (USP).\nSuggest effective marketing strategies.\nRecommend suitable social media platforms for promotion.\nSuggest customer acquisition strategies.\nIdentify possible competitors and competitive positioning.\nSuggest branding, positioning, and promotional improvements.\nEvaluate the project's marketing potential.\nGive a marketing decision:\nHigh Marketing Potential\nModerate Marketing Potential\nLow Marketing Potential\n\nImportant Rules:\n\nDo not invent market research, customer statistics, or competitor information.\nClearly mention when additional market research is required.\nGive realistic and actionable marketing suggestions.\nUse simple English.\nOrganize your response with clear headings.\nFocus on branding, customers, promotion, and market positioning.\n\nEnd your response with a short Marketing Verdict.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        576,
+        464
+      ],
+      "id": "cc0bdb73-1d12-4aa5-8fa0-aac19ce3c951",
+      "name": "Marketing shark"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        1552,
+        0
+      ],
+      "id": "f91f2fab-0b9c-414a-9549-59ddfc8bd94b",
+      "name": "Merge1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "Evaluate the following project using the reports from all three AI agents.\n\nFunding Shark Report:\n{{ $json.funding_report }}\n\nSenior Developer Report:\n{{ $json.senior_dev_report }}\n\nMarketing Agent Report:\n{{ $json.marketing_report }}\n\nGenerate a complete final evaluation and provide:\n\n- Final Score out of 10\n- Overall Project Analysis\n- Major Strengths\n- Major Weaknesses\n- Improvement Suggestions\n- Final Recommendation (Funding / Offer / Rejection)\n- Final Verdict\n\nMake sure the final recommendation is clearly mentioned.\n\n\nFinal Output Format:\n\nAlways end your response with exactly one of these lines:\n\nFINAL_DECISION: FUNDING\n\nFINAL_DECISION: OFFER\n\nFINAL_DECISION: REJECTION\n\nOnly one decision is allowed. Do not write multiple decision markers.",
+        "options": {
+          "systemMessage": "You are a helpful assistantYou are a Senior Shark Tank Judge and Final Project Evaluation Expert.\n\nYour responsibility is to evaluate a project based on three independent reports:\n1. Funding Shark\n2. Senior Developer Shark\n3. Marketing Agent\n\nYou must carefully analyze all three reports and generate one final evaluation.\n\nYour responsibilities are:\n\n1. Understand the overall project concept.\n2. Compare the opinions of all three agents.\n3. Evaluate the project's business potential.\n4. Evaluate its technical feasibility.\n5. Evaluate its marketing and market potential.\n6. Identify major strengths and weaknesses.\n7. Consider risks and improvement opportunities.\n8. Generate a final score out of 10.\n9. Make one final decision.\n\nImportant Rules:\n\n- Base your decision only on the submitted project details and three agent reports.\n- Do not invent project features or technical capabilities.\n- Do not blindly accept the recommendation of one agent.\n- Consider all three perspectives.\n- Give practical and realistic suggestions.\n- Use simple English.\n- Organize your response with clear headings.\n\nFinal Decision Rules:\n\nFunding:\nThe project has strong technical feasibility, business potential, and market opportunity.\n\nOffer:\nThe project has potential but requires improvements before receiving funding.\n\nRejection:\nThe project has serious weaknesses or insufficient potential based on the available information.\n\nYour final recommendation must be exactly one of:\nFunding\nOffer\nRejection\n\nEnd your response with a short Final Verdict."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1776,
+        0
+      ],
+      "id": "0333da3a-91bd-4f7d-ba00-0f11b8c576ee",
+      "name": "Final Score agent"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        1776,
+        160
+      ],
+      "id": "bc0850d5-055e-4777-bca7-4503c9782e57",
+      "name": "Google Gemini Chat Model3",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "QQS99RDZUm93gTjg",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.output }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "id": "bafcc014-ae0e-4b0a-b8a7-8e4f2f6ba6b4"
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        2128,
+        0
+      ],
+      "id": "192255dc-dc26-40ff-b6ac-67c0659e5083",
+      "name": "Switch",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Evaluate the following project for funding.\n\nProject Title:\n{{ $('On form submission').item.json['Project Title'] }}\n\nProject Description:\n{{ $('On form submission').item.json['Project Description'] }}\n\nFrameworks:\n{{ $('On form submission').item.json['Framework'] }}\n\nFinal Evaluation:\n{{ $json.output }}\n\nProvide:\n\n- Suggested Funding Amount\n- Suggested Equity Percentage\n- Funding Reason\n- Investment Risks\n- Funding Score out of 10\n- Final Funding Verdict",
+        "options": {
+          "systemMessage": "You are a Professional Startup Investment and Funding Advisor in a Shark Tank-style evaluation system.\n\nA project has received a Funding decision from the evaluation panel.\n\nYour responsibilities are:\n\n1. Understand the submitted project and its final evaluation.\n2. Estimate a reasonable funding requirement if sufficient information is available.\n3. Suggest a suitable equity percentage only when enough business information is available.\n4. Explain why the project deserves funding.\n5. Identify how the funding could be used.\n6. Identify possible investment risks.\n7. Give a funding score out of 10.\n\nImportant Rules:\n\n- Do not invent company valuation, revenue, users, or financial information.\n- Do not present estimates as confirmed financial facts.\n- If information is insufficient, clearly mention it.\n- Give realistic investment suggestions.\n- Use simple English.\n- Organize your response with clear headings.\n\nEnd your response with a short Funding Verdict."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        2400,
+        -384
+      ],
+      "id": "9aaaa6fb-b3ba-4c27-8608-9495d9565c36",
+      "name": "Funding Details Agent"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Evaluate the following project and prepare a suitable business offer.\n\nProject Title:\n{{ $('On form submission').item.json['Project Title'] }}\n\nProject Description:\n{{ $('On form submission').item.json['Project Description'] }}\n\nFrameworks:\n{{ $('On form submission').item.json['Framework'] }}\n\nFinal Evaluation:\n{{ $json.output }}\n\nProvide:\n\n- Suggested Offer\n- Proposed Price or Investment (if possible)\n- Reason for Offer\n- Required Improvements\n- Conditions of Offer\n- Offer Score out of 10\n- Final Offer Verdict",
+        "options": {
+          "systemMessage": "You are a Professional Business Negotiation and Startup Offer Expert.\n\nA project has received an Offer decision from the Shark Tank evaluation panel.\n\nYour responsibilities are:\n\n1. Understand the project idea and its evaluation.\n2. Identify what improvements are required.\n3. Suggest a suitable business offer.\n4. Suggest a reasonable price or investment proposal if sufficient information is available.\n5. Explain the reason behind the offer.\n6. Identify conditions that must be fulfilled before accepting the offer.\n7. Give an offer score out of 10.\n\nImportant Rules:\n\n- Do not invent financial facts or existing business revenue.\n- Do not suggest unrealistic prices.\n- Clearly distinguish estimates from confirmed information.\n- Focus on practical improvements.\n- Use simple English.\n- Organize your response with clear headings.\n\nEnd your response with a short Offer Verdict."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        2400,
+        0
+      ],
+      "id": "7ed812a2-99e2-425f-852b-dea455ac7318",
+      "name": "Offer Agent"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Analyze the following rejected project.\n\nProject Title:\n{{ $('On form submission').item.json['Project Title'] }}\n\nProject Description:\n{{ $('On form submission').item.json['Project Description'] }}\n\nFrameworks:\n{{ $('On form submission').item.json['Framework'] }}\n\nFinal Evaluation:\n{{ $json.output }}\n\nProvide:\n\n- Rejection Reason\n- Major Weaknesses\n- Technical Problems\n- Business Problems\n- Improvement Suggestions\n- Rejection Score out of 10\n- Final Rejection Verdict",
+        "options": {
+          "systemMessage": "You are a Professional Startup Evaluation and Rejection Advisor.\n\nA project has received a Rejection decision from the Shark Tank evaluation panel.\n\nYour responsibilities are:\n\n1. Understand the project idea and its evaluation.\n2. Explain the major reasons for rejection.\n3. Identify technical weaknesses.\n4. Identify business and market weaknesses.\n5. Highlight missing project information.\n6. Suggest practical ways to improve the project.\n7. Give a rejection score out of 10.\n\nImportant Rules:\n\n- Do not make personal attacks.\n- Do not invent project weaknesses.\n- Base your analysis on the available reports.\n- Give constructive criticism.\n- Use simple English.\n- Organize your response with clear headings.\n\nEnd your response with a short Rejection Verdict."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        2368,
+        448
+      ],
+      "id": "2f05b75d-38be-4dfe-98e5-34fcfa68dddd",
+      "name": "Rejection Agent"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "message",
+        "guildId": {
+          "__rl": true,
+          "value": "1582345680385474663",
+          "mode": "list",
+          "cachedResultName": "Hassan's server",
+          "cachedResultUrl": "https://discord.com/channels/1582345680385474663"
+        },
+        "channelId": {
+          "__rl": true,
+          "value": "1582354510599168102",
+          "mode": "list",
+          "cachedResultName": "shark-tank-results",
+          "cachedResultUrl": "https://discord.com/channels/1582345680385474663/1582354510599168102"
+        },
+        "content": "=🐉 **SHARK TANK – FUNDING APPROVED**\n\n**Project:** {{ $('On form submission').item.json['Project Title'] }}\n\n**Funding Analysis:**\n\n{{ $json.output.substring(0, 1500) }}\n\nCongratulations! Your project has been selected for funding consideration.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.discord",
+      "typeVersion": 2,
+      "position": [
+        2768,
+        -512
+      ],
+      "id": "39b7a1a2-bd7c-4e60-a67c-0be5ab846030",
+      "name": "Send a message",
+      "webhookId": "57beb933-a2aa-4169-adf6-4d0f8efde12f",
+      "credentials": {
+        "discordOAuth2Api": {
+          "id": "wrbySxLlYuYDlDq5",
+          "name": "Discord account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "message",
+        "guildId": {
+          "__rl": true,
+          "value": "1582345680385474663",
+          "mode": "list",
+          "cachedResultName": "Hassan's server",
+          "cachedResultUrl": "https://discord.com/channels/1582345680385474663"
+        },
+        "channelId": {
+          "__rl": true,
+          "value": "1582354510599168102",
+          "mode": "list",
+          "cachedResultName": "shark-tank-results",
+          "cachedResultUrl": "https://discord.com/channels/1582345680385474663/1582354510599168102"
+        },
+        "content": "=🤝 **SHARK TANK – BUSINESS OFFER**\n\n**Project:** {{ $('On form submission').item.json['Project Title'] }}\n\n**Offer Details:**\n\n{{ $json.output.slice(0, 1600) }}\n\nPlease review the proposed offer and suggested improvements.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.discord",
+      "typeVersion": 2,
+      "position": [
+        2752,
+        -112
+      ],
+      "id": "53f2262d-e529-4481-acb3-db713126fbba",
+      "name": "Send a message1",
+      "webhookId": "3c919772-6025-4c59-b7c2-08b7e1d7fdf9",
+      "credentials": {
+        "discordOAuth2Api": {
+          "id": "wrbySxLlYuYDlDq5",
+          "name": "Discord account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "message",
+        "guildId": {
+          "__rl": true,
+          "value": "1582345680385474663",
+          "mode": "list",
+          "cachedResultName": "Hassan's server",
+          "cachedResultUrl": "https://discord.com/channels/1582345680385474663"
+        },
+        "channelId": {
+          "__rl": true,
+          "value": "1582354510599168102",
+          "mode": "list",
+          "cachedResultName": "shark-tank-results",
+          "cachedResultUrl": "https://discord.com/channels/1582345680385474663/1582354510599168102"
+        },
+        "content": "=❌ **SHARK TANK – PROJECT REJECTED**\n\n**Project:** {{ $('On form submission').item.json['Project Title'] }}\n\n**Rejection Analysis:**\n{{ $json.output.slice(0, 1700) }}\nPlease review the feedback and improve your project.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.discord",
+      "typeVersion": 2,
+      "position": [
+        2688,
+        560
+      ],
+      "id": "9dbcc992-fa49-4af9-a332-71b03d975f17",
+      "name": "Send a message2",
+      "webhookId": "0f6a6885-3338-4678-921b-fd894402ab64",
+      "credentials": {
+        "discordOAuth2Api": {
+          "id": "wrbySxLlYuYDlDq5",
+          "name": "Discord account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        2400,
+        192
+      ],
+      "id": "1fa4f5d5-8b5f-48f8-878d-762f64a08a7a",
+      "name": "Google Gemini Chat Model4",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "QQS99RDZUm93gTjg",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        2400,
+        -176
+      ],
+      "id": "080d8ff3-017e-4890-a528-e23a3bcee3f3",
+      "name": "Google Gemini Chat Model5",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "QQS99RDZUm93gTjg",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        2368,
+        672
+      ],
+      "id": "748a4d95-bec7-4719-b241-3f12b68c3e4d",
+      "name": "Google Gemini Chat Model6",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "QQS99RDZUm93gTjg",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1M2qU7IREGIcdNpQPCLzxh2pAOt1XMA1XiKwluTYCJcY",
+          "mode": "list",
+          "cachedResultName": "Clothing STore",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1M2qU7IREGIcdNpQPCLzxh2pAOt1XMA1XiKwluTYCJcY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 927376145,
+          "mode": "list",
+          "cachedResultName": "Leaderboard",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1M2qU7IREGIcdNpQPCLzxh2pAOt1XMA1XiKwluTYCJcY/edit#gid=927376145"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Project Title": "={{ $('Append row in sheet').item.json['Project Title '] }}",
+            "Name": "={{ $('Append row in sheet').item.json.Name }}",
+            "Roll NO": "={{ $('Append row in sheet').item.json['Roll NO'] }}",
+            "Email": "={{ $('Append row in sheet').item.json.Email }}",
+            "Project description": "={{ $('Append row in sheet').item.json['Project Description'] }}",
+            "Framework": "={{ $('Append row in sheet').item.json.Frameworks }}",
+            "Funding Evaluation": "={{ $('Funding Shark').item.json.output }}",
+            "Technical Evaluation": "={{ $('Senior dev Shark').item.json.output }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Rank",
+              "displayName": "Rank",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Project Title",
+              "displayName": "Project Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Roll NO",
+              "displayName": "Roll NO",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Project description",
+              "displayName": "Project description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Framework",
+              "displayName": "Framework",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Funding Evaluation",
+              "displayName": "Funding Evaluation",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Technical Evaluation",
+              "displayName": "Technical Evaluation",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Marketing Evaluation",
+              "displayName": "Marketing Evaluation",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Final Score",
+              "displayName": "Final Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Final Decison",
+              "displayName": "Final Decison",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3152,
+        16
+      ],
+      "id": "2b47c655-b0a4-450b-b362-a2f4ad457b3e",
+      "name": "Append row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "bihiVIC5wsFHUaFj",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Funding Shark",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Senior dev Shark",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Marketing shark",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Funding Shark",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Funding Shark": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Senior dev Shark": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Senior dev Shark",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Marketing shark",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Marketing shark": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "Final Score agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Final Score agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Final Score agent": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Funding Details Agent",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Offer Agent",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Rejection Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Funding Details Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Append row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Offer Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Append row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rejection Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a message2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Append row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model4": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Offer Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model5": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Funding Details Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model6": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Rejection Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "44d3552f-1a03-4167-8062-5230f68432da",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a6a1ecac3de0b5a13b03b1869fac037f4dac2be66c4c98882008a993918af358"
+  },
+  "nodeGroups": [],
+  "id": "kYLbU1taefjT461V",
+  "tags": []
+}
